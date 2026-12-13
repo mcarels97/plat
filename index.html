@@ -15,7 +15,7 @@
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
 #app{display:grid;grid-template-columns:408px 1fr;height:100vh;height:100dvh}
-#panel{overflow-y:auto;padding:20px 17px 26px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:11px}
+#panel{background:var(--bg);overflow-y:auto;padding:20px 17px 26px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:11px}
 #panel::-webkit-scrollbar{width:6px}#panel::-webkit-scrollbar-thumb{background:#243329;border-radius:4px}
 .brand{display:flex;align-items:baseline;gap:8px}
 .logo{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;letter-spacing:.16em;line-height:.9}
@@ -190,7 +190,7 @@ async function fetchJSON(url, opts={}, tries=3){
   }
 }
 async function geocode(q){
-  const u = "https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q, format:"json", limit:1, addressdetails:0});
+  const u = "https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q, format:"json", limit:1, addressdetails:"0", countrycodes:"fr", "accept-language":"fr"});
   const d = await fetchJSON(u, {headers:{"Accept":"application/json"}});
   if(!d.length) throw new Error("Adresse introuvable");
   return {lat:+d[0].lat, lon:+d[0].lon, label:d[0].display_name};
@@ -207,8 +207,10 @@ async function reverseName(lat, lon){
     return parts.join(", ") || d.display_name.split(",").slice(0,2).join(",");
   }catch(e){ return null; }
 }
-async function geocodeList(q, limit=6){
-  const u = "https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q, format:"json", limit:String(limit), addressdetails:"0"});
+async function geocodeList(q, limit=6, near=null){
+  const p = {q, format:"json", limit:String(limit), addressdetails:"0", countrycodes:"fr", "accept-language":"fr"};
+  if(near){ p.viewbox = `${(near[1]-0.6).toFixed(4)},${(near[0]+0.4).toFixed(4)},${(near[1]+0.6).toFixed(4)},${(near[0]-0.4).toFixed(4)}`; p.bounded="0"; }
+  const u = "https://nominatim.openstreetmap.org/search?"+new URLSearchParams(p);
   try{ return await fetchJSON(u, {headers:{"Accept":"application/json"}, timeout:8000}); }catch(e){ return []; }
 }
 async function osrmDrive(from, to){
@@ -860,7 +862,7 @@ addrEl.addEventListener('input',()=>{
   const q=addrEl.value.trim();
   clearTimeout(acTimer);
   if(q.length<3){hideAC();return;}
-  acTimer=setTimeout(async()=>{ showAC(await geocodeList(q)); },350);
+  acTimer=setTimeout(async()=>{ showAC(await geocodeList(q,6,state.loc?[state.loc.lat,state.loc.lon]:null)); },350);
 });
 addrEl.addEventListener('keydown',e=>{
   if($('#ac').hidden) return;
