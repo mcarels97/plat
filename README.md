@@ -9,13 +9,22 @@ prendre la voiture. Les résultats affichés concernent Dardilly (69570) et les 
 
 ## Ce que fait l'app
 
-Pour chaque secteur candidat, le moteur génère des dizaines de boucles, les note sur le
-dénivelé réel et la distance visée, puis n'en garde que quelques-unes réellement différentes.
-Chaque proposition affiche :
+Vous entrez une adresse, le temps dont vous disposez, une distance et un budget de voiture.
+L'app cherche les boucles les plus plates possibles et affiche **ce que le plat coûte** :
+chaque proposition est confrontée à son temps de trajet.
+
+Pour chaque boucle :
 
 - le **D+ mesuré** et les **mètres de D+ au kilomètre** (l'indicateur qui compte) ;
 - la **pente maximum sur 200 m** et la part du parcours sous 1 % ;
-- le **temps de voiture** depuis l'adresse de départ et le nombre de tours nécessaires.
+- le **nombre de tours** nécessaires pour atteindre la distance visée, et le **temps porte à porte** ;
+- un bouton **Y aller** (navigation vers le départ) et un export **GPX**.
+
+Un graphique « ce que le plat coûte » trace chaque proposition selon son temps de voiture et son
+dénivelé, pour arbitrer entre proximité et platitude.
+
+L'analyse tourne dans le navigateur : les résultats de Dardilly sont pré-calculés pour s'afficher
+instantanément, les autres adresses sont calculées en direct (30 à 90 s).
 
 ## Résultats pour Dardilly
 
