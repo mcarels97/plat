@@ -9,9 +9,9 @@ prendre la voiture. Les résultats affichés concernent Dardilly (69570) et les 
 
 ## Ce que fait l'app
 
-Vous entrez une adresse, le temps dont vous disposez, une distance et un budget de voiture.
-L'app cherche les boucles les plus plates possibles et affiche **ce que le plat coûte** :
-chaque proposition est confrontée à son temps de trajet.
+Vous entrez une adresse (avec autocomplétion), une distance et un budget de voiture.
+L'app cherche les boucles les plus plates possibles et les classe **par temps de trajet**,
+en affichant ce que la platitude coûte : chaque proposition est confrontée à son trajet.
 
 Pour chaque boucle :
 
